@@ -7,7 +7,7 @@ HomeSight
 The sounds of your smart home, shown where they happen.
 
 ## Elevator pitch (200 characters)
-HomeSight brings your smart home into view on Snap Spectacles: alerts appear where you are, and a pinch, a look or a few words control your home, smarter and more accessible.
+HomeSight brings your smart home into view on Snap Spectacles: alerts appear where you are, and a pinch, a look or a few words control your favourite devices, smarter and more accessible for everyone.
 
 ## What it does
 HomeSight is a Snap Spectacles Lens that makes controlling your home smarter and more accessible. It turns the sounds and signals of a smart home into things you can see, right where you are.
