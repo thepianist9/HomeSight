@@ -1,6 +1,6 @@
 # HomeSight
 
-The sounds of your smart home, shown where they happen. A Snap Spectacles Lens for Deaf and hard-of-hearing people, built in Lens Studio.
+The sounds of your smart home, shown where they happen. A Snap Spectacles Lens that makes controlling your home smarter and more accessible, built in Lens Studio.
 
 - **Alerts in view:** the doorbell, a knock, the oven or a fridge left open appear as alerts where you are, with a small arrow toward the source.
 - **The real door, live:** a phone outside the door becomes the doorbell camera; answer it with a live call from wherever you are.

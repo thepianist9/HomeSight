@@ -6,8 +6,11 @@ HomeSight
 ## Tagline
 The sounds of your smart home, shown where they happen.
 
+## Elevator pitch (200 characters)
+HomeSight brings your smart home into view on Snap Spectacles: alerts appear where you are, and a pinch, a look or a few words control your home, smarter and more accessible.
+
 ## What it does
-HomeSight is a Snap Spectacles Lens for Deaf and hard-of-hearing people. It turns the sounds and signals of a smart home into things you can see, right where you are.
+HomeSight is a Snap Spectacles Lens that makes controlling your home smarter and more accessible. It turns the sounds and signals of a smart home into things you can see, right where you are.
 
 - **Alerts come to you.** The doorbell, a knock, a timer or a fridge left open appear as a small alert in view, with an arrow toward where it is happening, so you notice it while working, relaxing or listening to music.
 - **Answer the door from anywhere.** The doorbell camera opens as a live call in your glasses. In our demo a real phone outside a real door is the doorbell camera: a friend rings, and we answer and talk from the desk.
@@ -16,7 +19,7 @@ HomeSight is a Snap Spectacles Lens for Deaf and hard-of-hearing people. It turn
 - **It notices context.** When snow is forecast, a weather alert appears at the window and offers to turn on the heating.
 
 ## Who it's for
-People who can't rely on hearing the doorbell, a knock, the oven timer or a fridge alarm: Deaf and hard-of-hearing people, and anyone wearing headphones or in another room. HomeSight shows these moments instead of playing them, in the place they matter.
+Anyone who wants a smarter, more accessible home: people who don't always hear the doorbell, a knock, the oven timer or a fridge alarm, because they're in another room, wearing headphones, focused on work, or can't rely on hearing. HomeSight shows these moments where you are, and lets you act on them with a pinch, a look or a few words.
 
 ## How we built it
 - Lens Studio (TypeScript), Spectacles Interaction Kit and UI Kit, tested in the Lens Studio preview with the Spectacles simulation.
@@ -46,7 +49,7 @@ Lens Studio, TypeScript, Spectacles Interaction Kit, Spectacles UI Kit, Node.js,
 **Title:** HomeSight: the sounds of your smart home, shown where they happen (Snap Spectacles)
 
 **Description:**
-HomeSight is a Snap Spectacles Lens for Deaf and hard-of-hearing people. Alerts from the doorbell, the kitchen and the weather come to you in view; you answer the real front door from your desk with a live call, control any device with a pinch, a look or a few words to a local AI agent, and turn everything off at the end of the day.
+HomeSight is a Snap Spectacles Lens that makes controlling your home smarter and more accessible. Alerts from the doorbell, the kitchen and the weather come to you in view; you answer the real front door from your desk with a live call, control any device with a pinch, a look or a few words to a local AI agent, and turn everything off at the end of the day.
 
 Recorded in the Lens Studio preview with the Spectacles simulation. The doorbell call is live from a phone at a real door.
 
