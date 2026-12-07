@@ -16,3 +16,6 @@ The sounds of your smart home, shown where they happen. A Snap Spectacles Lens f
 - `PreviewTools/` — tools used to drive and record the Lens Studio preview.
 
 Runs in the Lens Studio preview (Spectacles simulation). The preview room scan and recordings are not included.
+
+## Credits
+Preview home (Lens Studio preview only, not included): "Evermotion Archinterior" (Unreal → 3D Gaussian splat) by Walhar Gohar Mangi, CC BY 4.0, https://superspl.at/scene/3b3de8bc.
