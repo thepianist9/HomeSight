@@ -1,0 +1,71 @@
+- !<AssetImportMetadata/c7dabe6e-867e-4d29-b745-5a62d7bbe78f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 03ee4ab4-9058-4e27-a9fd-a560f42f6b09
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 03ee4ab4-9058-4e27-a9fd-a560f42f6b09
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5d6305b3-17a9-4d38-b8ae-051dc31f0d7a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5d6305b3-17a9-4d38-b8ae-051dc31f0d7a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 1504550b-e6b6-4d9f-ab21-32aa6c52913e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    accentColor: false
+    cardHeight: false
+    cardId: false
+    cardWidth: false
+    compact: false
+    icon: false
+    optionHeight: false
+    subtitle: false
+    title: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cardId: DoorbellCard
+      title: Doorbell
+      subtitle: Someone is at the front door
+      icon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      accentColor: !<Vec4> {x: 0.350000, y: 0.950000, z: 1.000000, w: 1.000000}
+      cardWidth: !<float> 20.000000
+      cardHeight: !<float> 8.000000
+      optionHeight: !<float> 6.000000
+      compact: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input string cardId = "DoorbellCard" {"hint":"SceneObject name for the card button (stable, used by tests)."}'
+    - '// @input string title = "Doorbell"'
+    - '// @input string subtitle = "Someone is at the front door"'
+    - // @input Asset.Texture icon
+    - '// @input vec4 accentColor = "{0.35,0.95,1.0,1.0}" {"widget":"color"}'
+    - // @input float cardWidth = 19
+    - // @input float cardHeight = 6.5
+    - // @input float optionHeight = 4.2
+    - '// @input bool compact = true {"hint":"Start as a small pill (icon and title) at the source; pinching it, or looking at it, opens the card and its actions."}'

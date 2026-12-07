@@ -1,0 +1,9 @@
+{
+ "name": "home-sim",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "@anthropic-ai/sdk": "^1.17.0",
+  "hap-nodejs": "0.14.3"
+ }
+}

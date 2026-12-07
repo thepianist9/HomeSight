@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/130f4504-079f-4427-83e1-42e88142d0e3>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 32a94afb-505d-4a23-a55e-2941c0c7ac0a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 32a94afb-505d-4a23-a55e-2941c0c7ac0a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 35a7d338-a2f5-4437-838b-54407ea2cee0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/35a7d338-a2f5-4437-838b-54407ea2cee0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 678fa3db-59c1-4508-a321-bf0be85381da
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    doorAudio: false
+    internet: false
+    talkMic: false
+    url: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - internet: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
+      url: "ws://localhost:8787/"
+      doorAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      talkMic: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.InternetModule internet
+    - '// @input string url = "ws://127.0.0.1:8787/"'
+    - "// @input Asset.AudioTrackAsset doorAudio {\"hint\":\"Audio Output asset: the door's microphone, live, during the doorbell call.\"}"
+    - '// @input Asset.AudioTrackAsset talkMic {"hint":"Microphone Audio asset: sent to the door while Hold to talk is held."}'

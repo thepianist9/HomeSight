@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/a21f1251-1c6e-415f-a7bf-28adafed5db9>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 20660cc6-8293-4dac-b71b-3925356e8cce
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 20660cc6-8293-4dac-b71b-3925356e8cce
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1851b97e-b0c6-47d8-a669-359db08f2df2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1851b97e-b0c6-47d8-a669-359db08f2df2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e7eaccc1-07a7-4bff-9f0c-2aae701406fa
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    color: false
+    faceCamera: false
+    height: false
+    lineCount: false
+    material: false
+    shape: false
+    speed: false
+    startVisible: false
+    thickness: false
+    waves: false
+    width: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - material: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      color: !<Vec4> {x: 0.350000, y: 0.950000, z: 1.000000, w: 1.000000}
+      width: !<float> 14.000000
+      height: !<float> 6.000000
+      lineCount: !<float> 3.000000
+      thickness: 0.450000
+      waves: 2.500000
+      speed: 1.600000
+      faceCamera: false
+      startVisible: false
+      shape: wave
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material material {"hint":"Unlit, alpha-blended material. Cloned per instance so each squiggle has its own color."}'
+    - '// @input vec4 color = "{0.35,0.95,1.0,1.0}" {"widget":"color"}'
+    - '// @input float width = 14 {"hint":"Overall width of the bundle in cm (along the lines)."}'
+    - '// @input float height = 6 {"hint":"Overall height of the bundle in cm (line spacing)."}'
+    - // @input float lineCount = 3
+    - '// @input float thickness = 0.45 {"hint":"Line thickness in cm."}'
+    - '// @input float waves = 2.5 {"hint":"Number of wave crests along each line."}'
+    - '// @input float speed = 1.1 {"hint":"Wave speed in cycles per second."}'
+    - '// @input bool faceCamera {"hint":"Rotate to face the camera each frame (for squiggles placed on objects in the room)."}'
+    - // @input bool startVisible
+    - '// @input string shape = "wave" {"hint":"wave, outline, edge or ring"}'

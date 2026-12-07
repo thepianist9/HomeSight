@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/647eead3-fb6d-4929-bfde-f7a59212b497>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 7d781e25-bd8c-4669-98b9-cee019c8768a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 7d781e25-bd8c-4669-98b9-cee019c8768a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> e3766622-6394-472d-9e72-048a7982b1a4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/e3766622-6394-472d-9e72-048a7982b1a4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 154924f4-f50b-4273-ac4d-be2bc9c69389
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    distance: false
+    edgeFraction: false
+    inViewDegrees: false
+    squiggleMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - squiggleMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      distance: !<float> 60.000000
+      edgeFraction: 0.780000
+      inViewDegrees: !<float> 18.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material squiggleMaterial
+    - '// @input float distance = 60 {"hint":"Distance in front of the eyes, cm."}'
+    - '// @input float edgeFraction = 0.6 {"hint":"Fraction of the half-width of the view where the edge squiggles sit (0 = centre, 1 = edge)."}'
+    - "// @input float inViewDegrees = 18 {\"hint\":\"Degrees from the view centre within which a source counts as 'in view'.\"}"

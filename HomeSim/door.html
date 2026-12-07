@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d10">
+<title>HomeSight · Front door</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0d10; --glass: rgba(14, 17, 22, .52); --glass-strong: rgba(14, 17, 22, .72); --hair: rgba(255, 255, 255, .14);
+    --text: #f4f6f8; --dim: rgba(235, 240, 245, .66); --accent: #9ef0ff; --live: #ff5d52; --ok: #7ee2b8;
+    --blur: saturate(160%) blur(18px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+               font: 16px/1.35 -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  .glass { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 0.5px solid var(--hair) }
+
+  /* The camera fills the screen, like the doorbell's own view. */
+  .view { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 40%, #18202a, #0b0d10) }
+  .view video, .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  video { transform: scaleX(-1) } video.back { transform: none }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 24%, rgba(0,0,0,0) 58%, rgba(0,0,0,.62)) }
+  /* Faint viewfinder corners. */
+  .frame { position: absolute; inset: 0; pointer-events: none }
+  .frame b { position: absolute; width: 26px; height: 26px; border: 2px solid rgba(255,255,255,.55) }
+  .frame b:nth-child(1) { top: 92px; left: 22px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px }
+  .frame b:nth-child(2) { top: 92px; right: 22px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px }
+  .frame b:nth-child(3) { bottom: 210px; left: 22px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px }
+  .frame b:nth-child(4) { bottom: 210px; right: 22px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px }
+
+  /* Top bar. */
+  header { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px;
+           padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)) }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 99px }
+  .logo { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid var(--accent); background: #263238;
+          display: grid; place-items: center; box-shadow: 0 0 16px rgba(158, 240, 255, .32) }
+  .logo svg { width: 18px; height: 18px }
+  .brand b { display: block; font: 650 15px/1.1 -apple-system, "SF Pro Display", system-ui; letter-spacing: .1px }
+  .brand small { display: block; font-size: 12px; color: var(--dim); margin-top: 2px }
+  .spacer { flex: 1 }
+  .chip { display: flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 99px; font: 600 13px/1 -apple-system, system-ui;
+          color: var(--dim); font-variant-numeric: tabular-nums; transition: background .3s, color .3s, border-color .3s }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok) }
+  .chip.live { color: #fff; background: rgba(255, 93, 82, .26); border-color: rgba(255, 93, 82, .7) }
+  .chip.live i { background: var(--live); box-shadow: 0 0 8px var(--live); animation: blink 1.2s ease-in-out infinite }
+  .chip.talk { color: #fff; background: rgba(126, 226, 184, .24); border-color: rgba(126, 226, 184, .7) }
+  .chip.talk i { background: var(--ok); box-shadow: 0 0 8px var(--ok) }
+  .chip.off i { background: #777 }
+  .chip .sep { width: 1px; height: 12px; background: var(--hair) }
+  @keyframes blink { 50% { opacity: .2 } }
+
+  /* Status toast. */
+  .toast.glass { background: var(--glass-strong) }
+  .toast { position: fixed; left: 50%; bottom: calc(max(26px, env(safe-area-inset-bottom)) + 150px); transform: translateX(-50%) translateY(8px);
+           display: flex; align-items: center; gap: 10px; padding: 11px 18px 11px 12px; border-radius: 99px; opacity: 0; white-space: nowrap;
+           font: 500 15px/1.2 -apple-system, system-ui; transition: opacity .35s, transform .35s; text-shadow: 0 1px 2px rgba(0,0,0,.4) }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
+  .toast .ic { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(158, 240, 255, .18) }
+  .toast .ic svg { width: 16px; height: 16px }
+  .wave { display: inline-flex; gap: 3px; align-items: center; height: 18px }
+  .wave span { width: 3px; border-radius: 2px; background: var(--ok); height: 5px; transition: height .12s }
+
+  /* Bottom controls: the bell in the middle, two quiet round buttons. */
+  footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 34px;
+           padding: 0 24px max(26px, env(safe-area-inset-bottom)) }
+  .round { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--text) }
+  .round svg { width: 22px; height: 22px }
+  .round:active { transform: scale(.94) }
+  .bellwrap { display: flex; flex-direction: column; align-items: center; gap: 10px }
+  #ring { position: relative; width: 96px; height: 96px; border-radius: 50%; padding: 0; cursor: pointer;
+          border: 2.5px solid var(--accent); background: radial-gradient(circle at 50% 35%, #2e3d44, #141a1f 72%);
+          box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12); display: grid; place-items: center;
+          animation: breathe 3.2s ease-in-out infinite }
+  #ring svg { width: 38px; height: 38px; filter: drop-shadow(0 0 6px rgba(158, 240, 255, .5)) }
+  #ring:active { transform: scale(.95) }
+  #ring::before, #ring::after { content: ""; position: absolute; inset: -2.5px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none }
+  #ring.rang::before { animation: ripple 1.6s ease-out 3 }
+  #ring.rang::after { animation: ripple 1.6s ease-out .55s 3 }
+  @keyframes ripple { from { transform: scale(1); opacity: .85 } to { transform: scale(2.1); opacity: 0 } }
+  @keyframes breathe { 0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 0 rgba(158, 240, 255, .0), 0 0 22px rgba(158, 240, 255, .28) }
+                       50% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 9px rgba(158, 240, 255, .10), 0 0 34px rgba(158, 240, 255, .45) } }
+  .label { font: 500 12px/1 -apple-system, system-ui; letter-spacing: 1.4px; text-transform: uppercase; color: var(--dim) }
+
+  /* Before it starts. */
+  .intro { position: fixed; inset: 0; display: grid; place-items: center; padding: 28px;
+           background: radial-gradient(90% 60% at 50% 35%, rgba(158, 240, 255, .10), transparent 70%), var(--bg) }
+  .card { width: 100%; max-width: 340px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; animation: rise .6s ease-out }
+  .card .logo { width: 84px; height: 84px; border-width: 3px; box-shadow: 0 0 40px rgba(158, 240, 255, .35) } .card .logo svg { width: 42px; height: 42px }
+  .card h1 { margin: 4px 0 0; font: 700 28px/1.15 -apple-system, "SF Pro Display", system-ui; letter-spacing: -.3px }
+  .card p { margin: 0; color: var(--dim); font-size: 15px }
+  #start { margin-top: 6px; border: 0; border-radius: 16px; padding: 16px 30px; font: 650 17px/1 -apple-system, system-ui; color: #071014;
+           background: linear-gradient(180deg, #b8f5ff, #8fe6f6); box-shadow: 0 8px 24px rgba(158, 240, 255, .28); cursor: pointer }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  [hidden] { display: none !important }
+  /* Narrow phones: the clock steps aside so the live state always fits. */
+  @media (max-width: 430px) { .chip .sep, #clock { display: none } .brand { padding-right: 12px } }
+
+  /* Landscape on a door frame. */
+  @media (orientation: landscape) and (max-height: 520px) {
+    footer { justify-content: flex-end; gap: 22px; padding-right: max(26px, env(safe-area-inset-right)) }
+    .toast { bottom: max(26px, env(safe-area-inset-bottom)); left: max(24px, env(safe-area-inset-left)); transform: translateY(8px) }
+    .toast.show { transform: none }
+    #ring { width: 84px; height: 84px }
+    .frame b:nth-child(1), .frame b:nth-child(2) { top: 76px } .frame b:nth-child(3), .frame b:nth-child(4) { bottom: 26px }
+  }
+</style>
+</head>
+<body>
+<div class="view">
+  <video id="me" playsinline muted autoplay></video>
+  <div class="shade"></div>
+  <div class="frame"><b></b><b></b><b></b><b></b></div>
+</div>
+
+<header id="bar" hidden>
+  <div class="brand glass">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.6 3.5 9.4v11.1c0 .6.5 1 1 1h15c.6 0 1-.4 1-1V9.4L12 2.6Zm0 4.9c1.9 0 3.3 1.5 3.3 3.4v3.4l1.3 1.6v.6H7.4v-.6l1.3-1.6v-3.4c0-1.9 1.4-3.4 3.3-3.4Zm-1.6 10.4h3.2a1.6 1.6 0 0 1-3.2 0Z"/></svg></div>
+    <div><b>HomeSight</b><small>Front door</small></div>
+  </div>
+  <div class="spacer"></div>
+  <span id="chip" class="chip glass"><i></i><span id="chipText">Offline</span><span class="sep"></span><span id="clock"></span></span>
+</header>
+
+<div class="intro" id="note">
+  <div class="card">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.6 3.5 9.4v11.1c0 .6.5 1 1 1h15c.6 0 1-.4 1-1V9.4L12 2.6Zm0 4.9c1.9 0 3.3 1.5 3.3 3.4v3.4l1.3 1.6v.6H7.4v-.6l1.3-1.6v-3.4c0-1.9 1.4-3.4 3.3-3.4Zm-1.6 10.4h3.2a1.6 1.6 0 0 1-3.2 0Z"/></svg></div>
+    <h1>HomeSight Doorbell</h1>
+    <p>This phone becomes your front door camera. Its camera and microphone reach your home only while someone looks at the door.</p>
+    <button id="start">Start the doorbell</button>
+  </div>
+</div>
+
+<div class="toast glass" id="toast"><span class="ic" id="toastIc"></span><span id="status"></span><span class="wave" id="wave" hidden><span></span><span></span><span></span><span></span><span></span></span></div>
+
+<footer id="controls" hidden>
+  <button id="flip" class="round glass" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><path d="M9.5 13.5a2.5 2.5 0 0 1 4.6-1.4M14.5 13.5a2.5 2.5 0 0 1-4.6 1.4"/><path d="M14.4 10.6v1.6h-1.6M9.6 16.4v-1.6h1.6"/></svg></button>
+  <div class="bellwrap">
+    <button id="ring" hidden aria-label="Ring the doorbell"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.6A6 6 0 0 0 6 10v5l-2 2.2V18h16v-.8L18 15v-5a6 6 0 0 0-4.5-5.9v-.6A1.5 1.5 0 0 0 12 2Zm-2.3 17.5a2.3 2.3 0 0 0 4.6 0Z"/></svg></button>
+    <span class="label">Ring</span>
+  </div>
+  <div class="round glass" aria-hidden="true" id="micDot" title="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+</footer>
+
+<script>
+const RATE = 16000, FPS = 10, WIDTH = 640
+const $ = id => document.getElementById(id)
+let ws = null, stream = null, ctx = null, want = {video: false, audio: false}, facing = 'user', playAt = 0, talkUntil = 0, sending = false
+let rangAt = 0, answeredAt = 0, wasCall = false
+const ICON = {
+  bell: '<svg viewBox="0 0 24 24" fill="#9ef0ff"><path d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.6A6 6 0 0 0 6 10v5l-2 2.2V18h16v-.8L18 15v-5a6 6 0 0 0-4.5-5.9v-.6A1.5 1.5 0 0 0 12 2Zm-2.3 17.5a2.3 2.3 0 0 0 4.6 0Z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="#7ee2b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  call: '<svg viewBox="0 0 24 24" fill="#ff8a80"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
+  voice: '<svg viewBox="0 0 24 24" fill="#7ee2b8"><path d="M3 10v4h4l5 4V6L7 10H3Zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>',
+}
+
+function connect() {
+  ws = new WebSocket(location.href.replace(/^http/, 'ws'))
+  ws.binaryType = 'arraybuffer'
+  ws.onopen = () => show()
+  ws.onclose = () => { want = {video: false, audio: false}; show(); setTimeout(connect, 2000) }
+  ws.onmessage = e => {
+    if (typeof e.data === 'string') { const m = JSON.parse(e.data); if (m.type === 'stream') { want = m; show() } }
+    else hear(e.data)
+  }
+}
+const open = () => ws && ws.readyState === 1
+
+function chip(text, cls) { $('chipText').textContent = text; $('chip').className = 'chip glass ' + cls }
+function toast(icon, text) {
+  const t = $('toast')
+  if (!text) { t.classList.remove('show'); return }
+  $('toastIc').innerHTML = ICON[icon] || ''; $('status').textContent = text; t.classList.add('show')
+}
+function show() {
+  const now = Date.now(), talking = now < talkUntil
+  if (want.audio && !wasCall) answeredAt = now
+  wasCall = want.audio
+  if (!open()) chip('Offline', 'off')
+  else if (talking) chip('Speaking', 'talk')
+  else if (want.audio) chip('Live · Call', 'live')
+  else if (want.video) chip('Live', 'live')
+  else chip('Ready', '')
+  if (talking) toast('voice', 'Someone is answering')
+  else if (want.audio && now - answeredAt < 4000) toast('check', 'Answered')
+  else if (want.audio) toast('call', 'On a call with the home')
+  else if (now - rangAt < 15000) toast('bell', 'Ringing… they will see it right away')
+  else toast()
+  $('wave').hidden = !talking
+}
+
+function clock() { $('clock').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) }
+
+async function start() {
+  $('start').textContent = 'Starting…'
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)()
+    await ctx.resume()
+    await camera()
+    live()
+    try { await navigator.wakeLock?.request('screen') } catch {}
+    setInterval(frame, 1000 / FPS)
+  } catch (e) { $('start').textContent = 'Could not start: ' + (e.message || e) }
+}
+function live() {
+  $('note').hidden = true; $('bar').hidden = false; $('controls').hidden = false; $('ring').hidden = false
+  setInterval(show, 300); clock(); setInterval(clock, 10000)
+}
+
+let mic = null
+async function camera() {
+  stream?.getTracks().forEach(t => t.stop())
+  stream = await navigator.mediaDevices.getUserMedia({
+    video: {facingMode: facing, width: {ideal: 1280}, height: {ideal: 720}},
+    audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}})
+  const v = $('me'); v.srcObject = stream; v.className = facing === 'user' ? '' : 'back'; await v.play()
+  // Microphone: resampled to 16 kHz mono 16-bit, sent while someone listens.
+  mic?.disconnect()
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(2048, 1, 1), mute = ctx.createGain()
+  mute.gain.value = 0; src.connect(proc); proc.connect(mute); mute.connect(ctx.destination); mic = proc
+  let carry = 0
+  proc.onaudioprocess = e => {
+    if (!want.audio || !open()) return
+    const x = e.inputBuffer.getChannelData(0), step = ctx.sampleRate / RATE
+    const n = Math.floor((x.length - carry) / step), out = new Int16Array(n)
+    for (let i = 0; i < n; i++) { const s = x[Math.min(x.length - 1, Math.round(carry + i * step))]; out[i] = Math.max(-1, Math.min(1, s)) * 32767 }
+    carry = carry + n * step - x.length; if (carry < 0) carry = 0
+    const b = new Uint8Array(1 + out.byteLength); b[0] = 2; b.set(new Uint8Array(out.buffer), 1); ws.send(b)
+  }
+}
+
+const canvas = document.createElement('canvas'), g = canvas.getContext('2d')
+function frame() {
+  const v = $('me')
+  if (!want.video || !open() || sending || !v.videoWidth || ws.bufferedAmount > 3e5) return
+  canvas.width = WIDTH; canvas.height = Math.round(WIDTH * v.videoHeight / v.videoWidth / 2) * 2
+  g.drawImage(v, 0, 0, canvas.width, canvas.height)
+  sending = true
+  canvas.toBlob(async blob => {
+    sending = false
+    if (!blob || !open()) return
+    const j = new Uint8Array(await blob.arrayBuffer()), b = new Uint8Array(1 + j.length); b[0] = 1; b.set(j, 1); ws.send(b)
+  }, 'image/jpeg', 0.6)
+}
+
+// What is said to the door: 16 kHz PCM, played back to back; the wave moves with it.
+function hear(buf) {
+  if (!ctx) return
+  const s = new Int16Array(buf), a = ctx.createBuffer(1, s.length, RATE), f = a.getChannelData(0)
+  let peak = 0
+  for (let i = 0; i < s.length; i++) { f[i] = s[i] / 32768; peak = Math.max(peak, Math.abs(f[i])) }
+  const node = ctx.createBufferSource(); node.buffer = a; node.connect(ctx.destination)
+  const now = ctx.currentTime
+  if (playAt < now + 0.05 || playAt > now + 0.6) playAt = now + 0.08
+  node.start(playAt); playAt += a.duration
+  talkUntil = Date.now() + 800
+  for (const bar of $('wave').children) bar.style.height = (4 + Math.random() * Math.min(1, peak * 3) * 14) + 'px'
+}
+
+$('start').onclick = start
+$('flip').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await camera() } catch (e) { toast('bell', e.message) } }
+$('ring').onclick = () => {
+  if (!open()) return
+  ws.send(JSON.stringify({type: 'ring'})); rangAt = Date.now(); show()
+  const r = $('ring'); r.classList.remove('rang'); void r.offsetWidth; r.classList.add('rang')
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ctx?.resume() })
+
+// Screenshots of the design only (#preview=ready|ringing|call|talk): a still instead of the camera, no connection.
+const pv = (location.hash.match(/preview=(\w+)/) || [])[1]
+if (pv) {
+  const img = document.createElement('img'); img.src = 'sample.jpg'; $('me').replaceWith(img)
+  live(); ws = {readyState: 1, send() {}}
+  if (pv === 'ringing') { rangAt = Date.now(); $('ring').classList.add('rang') }
+  if (pv === 'call' || pv === 'talk') { want = {video: true, audio: true}; wasCall = true; answeredAt = 0 }
+  if (pv === 'talk') setInterval(() => { talkUntil = Date.now() + 800; for (const bar of $('wave').children) bar.style.height = (4 + Math.random() * 14) + 'px' }, 150)
+  if (pv === 'intro') { $('note').hidden = false; $('bar').hidden = true; $('controls').hidden = true }
+} else connect()
+</script>
+</body>
+</html>

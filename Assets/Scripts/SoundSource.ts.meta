@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/40bfe049-f206-4340-8414-cb629402af78>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 51f23c2a-3f01-4d1b-bf40-db2ceb6febce
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 51f23c2a-3f01-4d1b-bf40-db2ceb6febce
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> db121a94-d667-42ec-ae52-fc3d9d371e78
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/db121a94-d667-42ec-ae52-fc3d9d371e78>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0f65db34-44e7-4cb6-a175-a5dbb2714708
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    color: false
+    label: false
+    onFloor: false
+    shape: false
+    shapeOffset: false
+    shapeSize: false
+    shapeYaw: false
+    showMarker: false
+    squiggleMaterial: false
+    squiggleWidth: false
+    useSpatialAudio: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - label: Front door
+      squiggleMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      color: !<Vec4> {x: 0.350000, y: 0.950000, z: 1.000000, w: 1.000000}
+      squiggleWidth: !<float> 16.000000
+      showMarker: true
+      onFloor: false
+      useSpatialAudio: true
+      shape: wave
+      shapeSize: !<Vec2> {x: 60.000000, y: 60.000000}
+      shapeOffset: !<Vec3> {x: 0.000000, y: 0.000000, z: 0.000000}
+      shapeYaw: !<float> 0.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input string label = \"Front door\" {\"hint\":\"Name shown on the marker, e.g. 'Front door'.\"}"
+    - // @input Asset.Material squiggleMaterial
+    - '// @input vec4 color = "{0.35,0.95,1.0,1.0}" {"widget":"color"}'
+    - '// @input float squiggleWidth = 16 {"hint":"Size of the sound squiggle in cm (10 to 20 cm per the brief)."}'
+    - // @input bool showMarker = true
+    - '// @input bool onFloor {"hint":"Lay the squiggle flat on the floor (for footsteps)."}'
+    - // @input bool useSpatialAudio = true
+    - '// @input string shape = "wave" {"hint":"Squiggle shape: wave, outline (around the thing), floor (an outline lying flat, e.g. underfloor heating), edge (door edge with springs) or ring (on the floor)."}'
+    - "// @input vec2 shapeSize = {60,60} {\"hint\":\"Outline / ring: width x height in cm. Edge: height is the line's length.\"}"
+    - "// @input vec3 shapeOffset = {0,0,0} {\"hint\":\"Where the shape's centre sits, from this object, in cm.\"}"
+    - '// @input float shapeYaw {"hint":"Turn of an outline that stays on its thing (degrees about up; the shape faces local +Z). Ignored for wave and edge, which turn to the user."}'

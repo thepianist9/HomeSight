@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/f353e4af-80f0-47e0-a28e-b28d0c9c95cb>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 1070d8a0-dbcc-4295-b06f-52857f6824cb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 1070d8a0-dbcc-4295-b06f-52857f6824cb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 370c57a2-6201-4a0e-ba15-40b004afbd7a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/370c57a2-6201-4a0e-ba15-40b004afbd7a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 54bff2d0-06b4-4908-8854-0fc54e77c800
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    deadZoneDegrees: false
+    distance: false
+    heightOffset: false
+    sideOffset: false
+    smoothing: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - distance: !<float> 50.000000
+      heightOffset: !<float> -8.000000
+      sideOffset: !<float> 0.000000
+      smoothing: !<float> 3.000000
+      deadZoneDegrees: !<float> 12.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float distance = 50 {"hint":"Distance in front of the eyes, cm."}'
+    - '// @input float heightOffset = -8 {"hint":"Height relative to the eyes, cm (negative = below eye level)."}'
+    - '// @input float sideOffset {"hint":"Sideways offset, cm (positive = right)."}'
+    - '// @input float smoothing = 3 {"hint":"Higher = snappier. Around 3 feels gentle."}'
+    - '// @input float deadZoneDegrees = 12 {"hint":"Only follow when the panel drifts more than this many degrees from straight ahead."}'

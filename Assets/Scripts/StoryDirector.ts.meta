@@ -1,0 +1,134 @@
+- !<AssetImportMetadata/17480e9b-8ce3-441f-aa9b-eef96d0e3422>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 81cb3e7c-2ca0-4bdd-a402-9856c801e0ff
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 81cb3e7c-2ca0-4bdd-a402-9856c801e0ff
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 18c66be3-3d60-4526-bfe5-be73d315a43d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/18c66be3-3d60-4526-bfe5-be73d315a43d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 48b1b5ce-ef8e-4f8c-9712-d8f2f8ebda01
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    alertChime: false
+    callScreen: false
+    cancelIcon: false
+    doorArriveDistance: false
+    doorOpenSound: false
+    doorbellAt: false
+    doorbellCard: false
+    doorbellSound: false
+    edgeIndicator: false
+    footstepsSound: false
+    frontDoor: false
+    hallwayFloor: false
+    heater: false
+    heaterIcon: false
+    homePanel: false
+    houseSoundSeconds: false
+    houseSoundsLatestAt: false
+    knockSound: false
+    oven: false
+    ovenArriveDistance: false
+    ovenAt: false
+    ovenCard: false
+    ovenSound: false
+    showWelcome: false
+    snowIcon: false
+    tapSound: false
+    thankYouVoice: false
+    tooColdVoice: false
+    uiFont: false
+    viewCameraIcon: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - frontDoor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hallwayFloor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      oven: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      doorbellCard: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      ovenCard: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      callScreen: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      edgeIndicator: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      homePanel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      doorbellSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      knockSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      doorOpenSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      footstepsSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      ovenSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      alertChime: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      thankYouVoice: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      tooColdVoice: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      viewCameraIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      heater: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      snowIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      heaterIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      cancelIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      uiFont: !<reference.Font> 00000000-0000-0000-0000-000000000000
+      tapSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      showWelcome: true
+      doorbellAt: !<float> 5.000000
+      ovenAt: !<float> 45.000000
+      houseSoundsLatestAt: !<float> 30.000000
+      houseSoundSeconds: 1.600000
+      doorArriveDistance: !<float> 110.000000
+      ovenArriveDistance: !<float> 140.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject frontDoor
+    - // @input SceneObject hallwayFloor
+    - // @input SceneObject oven
+    - // @input SceneObject doorbellCard
+    - // @input SceneObject ovenCard
+    - // @input SceneObject callScreen
+    - // @input SceneObject edgeIndicator
+    - '// @input SceneObject homePanel {"hint":"Smart home controls (HomePanel)."}'
+    - // @input Asset.AudioTrackAsset doorbellSound
+    - // @input Asset.AudioTrackAsset knockSound
+    - // @input Asset.AudioTrackAsset doorOpenSound
+    - // @input Asset.AudioTrackAsset footstepsSound
+    - // @input Asset.AudioTrackAsset ovenSound
+    - // @input Asset.AudioTrackAsset alertChime
+    - '// @input Asset.AudioTrackAsset thankYouVoice {"hint":"Said on reaching the front door."}'
+    - '// @input Asset.AudioTrackAsset tooColdVoice {"hint":"Said back at the couch, after collecting the food."}'
+    - // @input Asset.Texture viewCameraIcon
+    - '// @input SceneObject heater {"hint":"Stand-in heater (a SoundSource): the snow alert waits there."}'
+    - // @input Asset.Texture snowIcon
+    - // @input Asset.Texture heaterIcon
+    - // @input Asset.Texture cancelIcon
+    - '// @input Asset.Font uiFont {"hint":"Font for all panel text (a sturdy, legible sans)."}'
+    - '// @input Asset.AudioTrackAsset tapSound {"hint":"Soft tap played when a button press is accepted."}'
+    - '// @input bool showWelcome = true {"hint":"Show the short welcome before the first alert."}'
+    - '// @input float doorbellAt = 7 {"hint":"Seconds after start when the doorbell rings."}'
+    - '// @input float ovenAt = 45 {"hint":"Seconds after start when the oven is done."}'
+    - '// @input float houseSoundsLatestAt = 30 {"hint":"House sounds start after the call; this is the latest they start (seconds after start)."}'
+    - '// @input float houseSoundSeconds = 1.6 {"hint":"Seconds each house-sound squiggle stays (1 to 2 s per the brief)."}'
+    - '// @input float doorArriveDistance = 70 {"hint":"Horizontal distance (cm) at which he has reached the front door."}'
+    - '// @input float ovenArriveDistance = 140 {"hint":"Horizontal distance (cm) at which he has reached the oven."}'

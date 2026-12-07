@@ -1,0 +1,133 @@
+- !<AssetImportMetadata/9b1fdc8d-ade5-4f4b-81d0-be72920fcd88>
+  ImportedAssetIds:
+    .hidden/PropDishServed: !<reference> fa850dba-8bf4-46fb-88f8-f581c58042b4
+    26ba073d67b9d0dd: !<reference> efa3aa9b-d821-4ee3-b628-6c74037f9c88
+    5ea898a7d4c84e81: !<reference> 5271a904-5d85-4fba-ae65-6b005c8ee0ff
+    88ab437fd121cc69: !<reference> 37854be2-f2ba-454a-b162-acccb2c4b39a
+    8c0ca435ac5383ad: !<reference> 35149918-1bd4-48a3-9cb5-2291db4edae2
+    8c2c6f3cf8d060fd: !<reference> 7eb58474-fb3a-4617-bdee-91996f5e8c5c
+    Materials/PropDishServed: !<reference> 28c720b5-51b4-4ce4-bd68-b53c903d4ee7
+    Materials/PropDishServed|PropDishServed|GraphPassInfo: !<reference> 17f02e36-c73f-4d77-b864-3bd6203d3440
+    Meshes/PropDishServed: !<reference> f8d01981-67fb-4442-9c3d-5ffbf3556ac5
+    Scene: !<reference> 7269b6eb-de47-4006-8cd1-db27d1b097c5
+    Textures/PropDishServed: !<reference> c45d8153-3a09-4b42-b5fc-74c87bc0e09a
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 7269b6eb-de47-4006-8cd1-db27d1b097c5
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 5bd0c9c8-76d2-4e10-8d14-93ac913644f7
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      jpg: Performance Compression
+    Overrides:
+      {}
+- !<RenderMeshVisual/35149918-1bd4-48a3-634a-dd6e24b1251d>
+  PrefabRemaps:
+    []
+  Name: PropDishServed
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 28c720b5-51b4-4ce4-bd68-b53c903d4ee7
+  Mesh: !<reference> f8d01981-67fb-4442-9c3d-5ffbf3556ac5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/37854be2-f2ba-454a-4e9d-53334d3b4c65>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7eb58474-fb3a-4617-4211-6e6690a173a3
+  Components:
+    []
+- !<SceneObject/5271a904-5d85-4fba-519a-94ffa3711f00>
+  PrefabRemaps:
+    []
+  Name: PropDishServed
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 35149918-1bd4-48a3-634a-dd6e24b1251d
+- !<ObjectPrefabAssetData/5bd0c9c8-76d2-4e10-8d14-93ac913644f7>
+  Prototype: !<ObjectOwner/a4bc71a3-025a-48e0-9e6e-b824e909386a>
+    PackagePath: ""
+    objects:
+      - !<own> efa3aa9b-d821-4ee3-49d7-938bfc806377
+- !<SceneObject/7eb58474-fb3a-4617-4211-6e6690a173a3>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5271a904-5d85-4fba-519a-94ffa3711f00
+  Components:
+    []
+- !<SceneObject/efa3aa9b-d821-4ee3-49d7-938bfc806377>
+  PrefabRemaps:
+    []
+  Name: PropDishServed
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 37854be2-f2ba-454a-4e9d-53334d3b4c65
+  Components:
+    []

@@ -1,0 +1,6 @@
+{
+  "devices": [
+    {"name": "Desk lamp", "kind": "lamp", "shortcut": "Lens Desk lamp", "dims": true},
+    {"name": "Kettle", "kind": "plug", "shortcut": "Lens Kettle"}
+  ]
+}

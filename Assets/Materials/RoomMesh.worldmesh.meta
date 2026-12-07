@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/e572e589-c8f9-4d75-806e-5a4e7e2d677e>
+  ImportedAssetIds:
+    WorldMesh: !<reference> 3e5176fe-a23c-4a12-9196-3fa0c0ca8100
+  ImporterName: WorldMeshImporter
+  PrimaryAsset: !<reference> 3e5176fe-a23c-4a12-9196-3fa0c0ca8100
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

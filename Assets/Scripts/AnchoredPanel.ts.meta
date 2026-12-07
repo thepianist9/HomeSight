@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/9ebef819-4224-4184-a80c-2663131ed2b1>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 24c8ba66-3efa-4d2f-852d-6a4aedc04530
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 24c8ba66-3efa-4d2f-852d-6a4aedc04530
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8daa32f7-1eb5-49e0-83ba-5ea724ab17e4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8daa32f7-1eb5-49e0-83ba-5ea724ab17e4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 1402236f-a1f7-4448-9a37-1d8e6a6aa108
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    designDistance: false
+    lift: false
+    maxScale: false
+    reach: false
+    towardViewer: false
+    wayDistance: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - lift: !<float> 26.000000
+      towardViewer: !<float> 30.000000
+      designDistance: !<float> 55.000000
+      maxScale: !<float> 4.000000
+      reach: !<float> 300.000000
+      wayDistance: !<float> 130.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float lift = 26 {"hint":"Height above the source, cm."}'
+    - '// @input float towardViewer = 30 {"hint":"How far in front of the source (toward the user), cm."}'
+    - '// @input float designDistance = 55 {"hint":"Distance the panel was designed to be read at, cm."}'
+    - '// @input float maxScale = 4 {"hint":"Largest scale-up for far-away anchors."}'
+    - '// @input float reach = 300 {"hint":"Sources further than this (cm) get their panel on the way to them instead."}'
+    - '// @input float wayDistance = 130 {"hint":"Distance of a panel waiting on the way to its source, cm."}'

@@ -1,0 +1,83 @@
+- !<AssetImportMetadata/cb3f5639-e60c-47b7-b76f-7c88ebc4f98e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 128c77de-3130-49d2-b737-03b1f6046de3
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 128c77de-3130-49d2-b737-03b1f6046de3
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 67889b1b-4b93-48f7-8c41-75ec1e09e049
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/67889b1b-4b93-48f7-8c41-75ec1e09e049>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7def835a-81f3-4a15-a42e-32156c5e3529
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    blindsIcon: false
+    cameraIcon: false
+    closeIcon: false
+    computerIcon: false
+    cooktopIcon: false
+    fanIcon: false
+    homeIcon: false
+    humidityIcon: false
+    lightIcon: false
+    outdoorVideo: false
+    plugIcon: false
+    speakerIcon: false
+    tempIcon: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - homeIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      lightIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      tempIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      humidityIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      closeIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      cameraIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      plugIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      fanIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      blindsIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      cooktopIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      speakerIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      computerIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      outdoorVideo: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Texture homeIcon
+    - // @input Asset.Texture lightIcon
+    - // @input Asset.Texture tempIcon
+    - // @input Asset.Texture humidityIcon
+    - // @input Asset.Texture closeIcon
+    - // @input Asset.Texture cameraIcon
+    - // @input Asset.Texture plugIcon
+    - // @input Asset.Texture fanIcon
+    - // @input Asset.Texture blindsIcon
+    - // @input Asset.Texture cooktopIcon
+    - // @input Asset.Texture speakerIcon
+    - // @input Asset.Texture computerIcon
+    - '// @input Asset.Texture outdoorVideo {"hint":"STAND-IN for the outdoor camera: a pre-made clip of an empty porch."}'

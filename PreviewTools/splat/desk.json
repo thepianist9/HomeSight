@@ -1,0 +1,209 @@
+{
+ "about": "Study desk in lens cm (lens = (-208-100x, -145-100y, -838+100z) of the scan). Found 2026-12-06 from the preview camera.",
+ "screen": {
+  "c": [
+   -822.3,
+   -35.4,
+   -387.3
+  ],
+  "n": [
+   0.998,
+   0.0,
+   -0.0638
+  ],
+  "a": [
+   -0.0638,
+   0.0,
+   -0.998
+  ],
+  "half": [
+   28,
+   19
+  ],
+  "depth": 4,
+  "gain": 2.4,
+  "lift": 0.06,
+  "spill": {
+   "r": 70,
+   "k": 0.35,
+   "tint": [
+    0.85,
+    0.92,
+    1.0
+   ]
+  }
+ },
+ "lamp": {
+  "shade": [
+   -814.6,
+   -36.1,
+   -443.2
+  ],
+  "deskY": -71.1,
+  "r": 85,
+  "k": 1.5,
+  "tint": [
+   1.0,
+   0.78,
+   0.5
+  ],
+  "bit": 3
+ },
+ "about_glows": "The hi-fi, oven and stove-top glows moved to room.js (DEVICE_GLOWS) on 2026-12-06 so they follow the devices; their old baked boxes are kept under unused_glows / unused_spills for reference.",
+ "unused_glows": [
+  {
+   "name": "amplifier display",
+   "min": [
+    -848.5,
+    -78,
+    -1138.5
+   ],
+   "max": [
+    -806,
+    -71.5,
+    -1131
+   ],
+   "gain": 2.6,
+   "lift": 0.1,
+   "tint": [
+    1.0,
+    0.72,
+    0.38
+   ]
+  },
+  {
+   "name": "turntable power light",
+   "min": [
+    -850.5,
+    -58.5,
+    -1142.5
+   ],
+   "max": [
+    -844.5,
+    -53.5,
+    -1134.5
+   ],
+   "gain": 3,
+   "lift": 0.3,
+   "tint": [
+    1.0,
+    0.25,
+    0.15
+   ]
+  },
+  {
+   "name": "turntable buttons",
+   "min": [
+    -803.5,
+    -57,
+    -1141
+   ],
+   "max": [
+    -793.5,
+    -53.5,
+    -1135
+   ],
+   "gain": 2,
+   "lift": 0.12,
+   "tint": [
+    0.8,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "oven display (blue)",
+   "min": [
+    -170,
+    -71.5,
+    -279
+   ],
+   "max": [
+    -157,
+    -67,
+    -272
+   ],
+   "gain": 3,
+   "lift": 0.3,
+   "tint": [
+    0.45,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "name": "oven readout (red)",
+   "min": [
+    -170,
+    -75,
+    -279
+   ],
+   "max": [
+    -156,
+    -72.2,
+    -272
+   ],
+   "gain": 2.5,
+   "lift": 0.2,
+   "tint": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "name": "stove touch controls",
+   "min": [
+    -218,
+    -63,
+    -267
+   ],
+   "max": [
+    -207,
+    -58,
+    -260
+   ],
+   "gain": 2,
+   "lift": 0.2,
+   "tint": [
+    1.0,
+    0.35,
+    0.2
+   ]
+  }
+ ],
+ "unused_spills": [
+  {
+   "name": "hi-fi glow on the shelf",
+   "c": [
+    -827,
+    -75,
+    -1125
+   ],
+   "r": 45,
+   "k": 0.3,
+   "tint": [
+    1.0,
+    0.75,
+    0.45
+   ]
+  },
+  {
+   "name": "oven display glow",
+   "c": [
+    -163,
+    -70,
+    -270
+   ],
+   "r": 18,
+   "k": 0.25,
+   "tint": [
+    0.6,
+    0.85,
+    1.0
+   ]
+  }
+ ],
+ "glows": [],
+ "spills": []
+}

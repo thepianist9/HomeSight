@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/5a3af84b-d690-427b-a17e-028cd2b3d8e4>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b3e9a8a7-a309-4e8f-8eb2-97b3c1780c02
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b3e9a8a7-a309-4e8f-8eb2-97b3c1780c02
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> ec380c1f-2e6e-41bf-a3d4-754af804bcc7
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/ec380c1f-2e6e-41bf-a3d4-754af804bcc7>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5acf57f5-b9ba-43b3-a76c-7d89943107be
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    answerDelay: false
+    askWho: false
+    cameraIcon: false
+    comingIcon: false
+    driverAnswer: false
+    driverHello: false
+    endCallIcon: false
+    replyComing: false
+    screenHeight: false
+    screenWidth: false
+    videoTexture: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - videoTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      askWho: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      driverHello: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      replyComing: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      driverAnswer: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      cameraIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      comingIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      endCallIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      screenWidth: !<float> 25.000000
+      screenHeight: !<float> 15.000000
+      answerDelay: 0.500000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Texture videoTexture {"hint":"Doorbell camera clip (VideoTexture)."}'
+    - '// @input Asset.AudioTrackAsset askWho {"hint":"The user asks who it is when the feed opens."}'
+    - // @input Asset.AudioTrackAsset driverHello
+    - // @input Asset.AudioTrackAsset replyComing
+    - // @input Asset.AudioTrackAsset driverAnswer
+    - // @input Asset.Texture cameraIcon
+    - // @input Asset.Texture comingIcon
+    - // @input Asset.Texture endCallIcon
+    - // @input float screenWidth = 25
+    - // @input float screenHeight = 15
+    - "// @input float answerDelay = 0.5 {\"hint\":\"Pause between the end of the reply and the driver's answer, seconds.\"}"

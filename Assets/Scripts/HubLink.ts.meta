@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/6165a8af-16ba-4779-82c3-d1e0e1eb096e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b4a7dc0b-c0d2-45d0-a56a-1c161bec7707
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b4a7dc0b-c0d2-45d0-a56a-1c161bec7707
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6b556188-3296-46b2-a740-f5ac6f2d87b9
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6b556188-3296-46b2-a740-f5ac6f2d87b9>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ca42dcdf-eb06-44c0-a383-601ac6e32d4e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    internet: false
+    url: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - internet: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
+      url: "ws://127.0.0.1:8788/"
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.InternetModule internet
+    - '// @input string url = "ws://127.0.0.1:8788/" {"hint":"Address of the home bridge. Empty: no hub, only simulated devices."}'
