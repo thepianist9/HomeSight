@@ -23,6 +23,8 @@ export class GazeDwell {
   private static paused = false
   /** Demo recordings: only device circles open by looking; the (simulated) hand presses everything else. */
   static circlesOnly = false
+  /** Off entirely (the spatial overview: looking around must not open anything). */
+  static off = false
 
   /** `dwell`: seconds of looking before it presses (DWELL unless given). */
   static add(obj: SceneObject, w: number, h: number, fn: () => void, shownAt: () => number = () => -1, dwell = DWELL): void {
@@ -52,7 +54,7 @@ export class GazeDwell {
       GazeDwell.targets = GazeDwell.targets.filter((t) => !isNull(t.obj))
       if (GazeDwell.current && isNull(GazeDwell.current.obj)) GazeDwell.current = null
     }
-    if (!GazeDwell.paused) {
+    if (!GazeDwell.paused && !GazeDwell.off) {
       for (const t of GazeDwell.targets) {
         if (!t.obj.isEnabledInHierarchy) continue
         if (GazeDwell.circlesOnly && !t.obj.name.startsWith("Spot_")) continue

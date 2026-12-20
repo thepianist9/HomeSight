@@ -15,7 +15,7 @@ import {GazeDwell} from "./GazeDwell"
 
 const DOOR_COLOR = Palette.door
 /** How far in front of the eyes the house-sound alert floats, cm. */
-const HOUSE_CARD_CM = 66
+const HOUSE_CARD_CM = 85
 const OVEN_COLOR = Palette.oven
 /** Snow and the heater: a cold blue for the weather, the heater's own colour on its outline. */
 const SNOW_COLOR = new vec4(0.7, 0.86, 1.0, 1.0)
@@ -339,7 +339,7 @@ export class StoryDirector extends BaseScriptComponent {
     // Alerts waiting on the way to their device (or the call from afar) stay at arm's length.
     const near = (o: SceneObject) => {
       const ap = o.getComponent(AnchoredPanel.getTypeName()) as AnchoredPanel
-      if (ap && ap.wayDistance > 75) ap.wayDistance = 75
+      if (ap && ap.wayDistance > 95) ap.wayDistance = 95
       for (let i = 0; i < o.getChildrenCount(); i++) near(o.getChild(i))
     }
     for (const r of this.uiRoots) near(r)
@@ -727,7 +727,7 @@ export class StoryDirector extends BaseScriptComponent {
     card.setParent(this.ovenCard.getParent())
     card.layer = this.ovenCard.layer
     // Out of arm's reach (a far pinch, like the other alerts) and scaled to look the same size as at 55 cm.
-    card.getTransform().setLocalScale(this.ovenCard.getTransform().getLocalScale().uniformScale(HOUSE_CARD_CM / 55))
+    card.getTransform().setLocalScale(this.ovenCard.getTransform().getLocalScale().uniformScale((HOUSE_CARD_CM / 55) * 0.85))
     const alert = card.createComponent(AlertCard.getTypeName()) as AlertCard
     alert.cardId = "HouseCard"
     alert.title = "Knock at the front door"

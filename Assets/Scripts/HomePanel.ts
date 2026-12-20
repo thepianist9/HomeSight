@@ -697,8 +697,8 @@ export class HomePanel extends BaseScriptComponent {
     const cam = this.camera()
     if (!cam) return
     // At arm's length and a little below the eyes, like a tablet held in the hands (not in front of the face).
-    this.panelFrom = this.put(this.panel, this.flatForward(cam), 66, 16)
-    this.panel.getTransform().setWorldScale(this.panel.getTransform().getWorldScale().uniformScale(0.82))
+    this.panelFrom = this.put(this.panel, this.flatForward(cam), 85, 18)
+    this.panel.getTransform().setWorldScale(this.panel.getTransform().getWorldScale().uniformScale(0.7))
     // The oven's and fridge's rows make it taller: the same height in view as before, centred where it was.
     const k = H / (H + ROWS)
     const tr = this.panel.getTransform()

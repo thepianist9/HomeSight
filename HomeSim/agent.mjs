@@ -142,12 +142,16 @@ export function createAgent({getHome, apply, toLenses, toPages, log = () => {}})
     const h = getHome() || {}
     const lights = (h.lights || []).map(l => ({...l}))
     const before = {lights: lights.map(l => ({...l})), heat: h.heat, oven: h.oven, stove: h.stove, music: h.music, ac: h.ac, pc: h.pc}
+    // Room after room: the kitchen, the living room, the hallway, then the study.
+    const off = new Set()
+    const lightsOff = (i) => { off.add(i); return lights.map((l, k) => (off.has(k) ? {...l, on: false} : l)) }
     const steps = [
-      {music: {...(h.music || {}), on: false}}, {stove: {...(h.stove || {}), on: false}, oven: {...(h.oven || {}), on: false}},
-      {ac: {...(h.ac || {}), on: false}, heat: false}, {pc: {...(h.pc || {}), on: false}},
+      {stove: {...(h.stove || {}), on: false}, oven: {...(h.oven || {}), on: false}, lights: lightsOff(1)},
+      {music: {...(h.music || {}), on: false}, ac: {...(h.ac || {}), on: false}, heat: false, lights: lightsOff(0)},
+      {lights: lightsOff(2)},
+      {pc: {...(h.pc || {}), on: false}, lights: lightsOff(3)},
     ]
-    for (const i of [3, 2, 1, 0]) if (lights[i]) steps.push({lights: lights.map((l, k) => (k >= i ? {...l, on: false} : l))})
-    steps.forEach((p, k) => setTimeout(() => apply(p), 300 + k * 550))
+    steps.forEach((p, k) => setTimeout(() => apply(p), 400 + k * 1300))
     const id = 'u' + (++seq)
     undos.set(id, before)
     const devices = ['music', 'stove', 'oven', 'ac', 'heater', 'computer', ...lights.map((_, i) => 'light:' + i)]

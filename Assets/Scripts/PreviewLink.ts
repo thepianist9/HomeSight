@@ -430,6 +430,30 @@ export class PreviewLink extends BaseScriptComponent {
         const arg = name.slice(4)
         //@ts-ignore Editor exists only inside Lens Studio
         Editor.context.postMessage(arg === "stop" ? {type: "rec", stop: true} : {type: "rec", dir: arg})
+      } else if (name.startsWith("spotsAll:") && d.deviceSpots) {
+        // The spatial overview: every device's circle at once, wherever it is.
+        d.deviceSpots.showAll = name.endsWith("1")
+        d.deviceSpots.showRooms = null
+        GazeDwell.off = name.endsWith("1")
+        // Circles drawn over the room (the demo's on-top drawing), whatever discover says.
+        if (StoryDirector.instance && name.endsWith("1")) StoryDirector.instance.demo = true
+        // ...seen through the walls: the room's occluder steps aside meanwhile.
+        const find = (o: SceneObject): SceneObject | null => {
+          if (o.name === "RoomOccluder") return o
+          for (let i = 0; i < o.getChildrenCount(); i++) {
+            const f = find(o.getChild(i))
+            if (f) return f
+          }
+          return null
+        }
+        for (let i = 0; i < global.scene.getRootObjectsCount(); i++) {
+          const occ = find(global.scene.getRootObject(i))
+          if (occ) occ.enabled = !name.endsWith("1")
+        }
+      } else if (name.startsWith("spotsRooms:") && d.deviceSpots) {
+        // The overview, room by room: "spotsRooms:kitchen,living" shows those rooms' circles.
+        const rooms = name.slice(11).split(",").filter((r) => r.length > 0)
+        d.deviceSpots.showRooms = rooms
       } else if (name.startsWith("homeButton:")) {
         // The demo's ending: the Home button comes back for the main control panel.
         const home = StoryDirector.instance?.homePanelComponent

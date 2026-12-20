@@ -33,8 +33,8 @@ const OPEN_DWELL = 5
 /** The panel opens this far ahead of the user (cm), a little below the eyes. */
 /** Pinching a circle and holding it this long picks it up to move it (Preview), seconds. */
 const DRAG_HOLD = 0.8
-const PANEL_AHEAD = 62
-const PANEL_DROP = 16
+const PANEL_AHEAD = 85
+const PANEL_DROP = 18
 /** How far above a point-placed device's spot its circle sits, cm (on top of it, not inside). */
 const TOP: {[k: string]: number} = {stove: 14, music: 40, computer: 24, ac: 22}
 const POINT_ACCENT: {[k: string]: vec4} = {stove: new vec4(1, 0.5, 0.3, 1), music: new vec4(1, 0.7, 0.4, 1), computer: new vec4(0.6, 0.8, 1, 1), ac: new vec4(0.6, 0.9, 1, 1)}
@@ -146,6 +146,17 @@ export class DeviceSpots {
   discover = false
   /** Discover mode's opening: nothing at all shows yet. */
   hideAll = false
+  /** Spatial overview (demo): every device's circle in its place at once, in any room, through walls. */
+  showAll = false
+  /** The overview's rooms shown so far (circles pop up room by room); null: every room when showAll. */
+  showRooms: string[] | null = null
+
+  private overviewAllows(s: Spot): boolean {
+    if (!this.showAll) return false
+    // The sweep: every room, each circle once the view has passed over it.
+    if (!this.showRooms) return this.discover ? s.found : true
+    return this.showRooms.indexOf(s.room || "living") >= 0
+  }
   private gazeKey: Spot["key"] | null = null
   private gazeCand: Spot | null = null
   private gazeSince = 0
@@ -406,6 +417,7 @@ export class DeviceSpots {
         // The door camera is in no room, so it also needs a clear line (else it shows through walls everywhere).
         const needSight = !!s.at || s.key === "camera"
         s.inSight = sameRoom && near && (!needSight || firstSurface(head, this.iconPoint(s), 45) === null)
+        if (this.showAll) s.inSight = this.showRooms ? this.overviewAllows(s) : true
       }
     }
     // A circle being moved follows the hand's ray onto the room's surfaces, a little out from them.
@@ -463,14 +475,15 @@ export class DeviceSpots {
     if (quiet && this.open && !this.pinned) this.collapse()
     for (const s of this.spots) {
       // A device's circle stays while you are in its room; a light fitting's shows while you look toward it.
-      const wanted = s.at ? now < s.lookedUntil : this.discover ? s.found : true
+      const wanted = this.showAll ? this.overviewAllows(s) : s.at ? now < s.lookedUntil : this.discover ? s.found : true
       // (Demo: while a panel is open, the other circles step back so nothing sits on top of it.)
       const show = !!s.drag?.on || (!quiet && !this.hideAll && !(this.discover && this.open) && s.inSight && wanted && this.open?.key !== s.key && !this.notes.some((n) => n.key === s.key))
       if (show !== s.visible) {
         s.visible = show
         if (show) {
           s.icon.enabled = true
-          s.shownAt = now
+          // Show as you sweep: near circles pop first, far ones a beat later.
+          s.shownAt = now + Math.max(0, Math.min(0.5, (this.iconPoint(s).distance(head) - 80) / 1400))
           drawOnTop(s.icon) // again: UI Kit builds some of its parts on the first frame they show
           fadeIn(s.icon, this.home, 0.5)
         } else fadeOut(s.icon, this.home, 0.35)
@@ -479,7 +492,14 @@ export class DeviceSpots {
         // The looked-at device's button breathes while it is the one being talked to (faster while speech is heard).
         const talkTo = !this.open && s.key === this.gazeKey
         const grow = s.drag?.on ? 1.3 : talkTo ? 1.12 + 0.06 * Math.sin(now * (this.talking ? 9 : 4)) : 1
-        this.face(s.icon, head, this.iconPoint(s), 0.8, 5, grow)
+        // Overview: each circle pops in (a quick spring), and stays small.
+        let pop = 1
+        {
+          const t = Math.max(0, Math.min(1, (now - s.shownAt) / 0.45))
+          const c = 2.2
+          pop = Math.max(0.01, 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2))
+        }
+        this.face(s.icon, head, this.iconPoint(s), 0.8, 5, grow * pop)
         this.refreshIcon(s)
       }
     }

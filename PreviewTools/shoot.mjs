@@ -97,7 +97,7 @@ async function walk(path, at, speed = 115) {
     const t = i / n, u = t * t * (3 - 2 * t)
     const p = pointAt(u), ahead = pointAt(Math.min(1, u + 140 / L))
     // Look ahead along the way; over the last part, turn to the thing being walked to.
-    const go = Math.hypot(ahead[0] - p[0], ahead[2] - p[2]) > 5 ? look(p, [ahead[0], p[1] - 8, ahead[2]]) : end
+    const go = Math.hypot(ahead[0] - p[0], ahead[2] - p[2]) > 5 ? {yaw: look(p, [ahead[0], p[1], ahead[2]]).yaw, pitch: -0.05} : end // eye level, not down
     const k = Math.max(0, Math.min(1, (t - 0.65) / 0.35)), want = {yaw: go.yaw + wrap(end.yaw - go.yaw) * k, pitch: go.pitch + (end.pitch - go.pitch) * k}
     yaw += wrap(want.yaw - yaw) * 0.12; pitch += (want.pitch - pitch) * 0.12
     const bob = Math.sin(t * T * 2 * Math.PI * 1.8) * 1.2 * Math.sin(Math.PI * t)
@@ -212,6 +212,117 @@ const LIVING_VIEW = [-1243, 0, -900] // the sofa and the arched lamp: the front 
 const HALL = [-640, 0, -560], NEAR_DOOR = [-200, 0, -260]
 const beats = {
   // ==== The pitch: one continuous evening, shot by shot (p1..p9 continue from each other) ====
+  /** The tour: a walk through the home with every device's circle showing, before the story. */
+  async w0_tour() {
+    cmd('spot:close'); cmd('panelClose'); cmd('end'); cmd('doorDone'); cmd('canned:0'); cmd('discover:0')
+    await set(h => { h.lights = [{on: true, b: 0.5}, {on: true, b: 0.6}, {on: false, b: 0.6}, {on: false, b: 0.7}]; h.stove.on = false; h.oven.on = false; h.music.on = false; h.pc.on = true; h.ac.on = false })
+    await place([-1150, 0, -880], [-1243, -6, -858]); await sleep(3)
+    await rec('w0_tour'); await sleep(0.6); mark('A walk through the home: every device shows a small circle with its state')
+    await move(null, [-1322, 70, -690], 2.2); await sleep(0.6)                 // the air con
+    await move(null, [-1000, -110, -880], 1.6); await sleep(0.4)               // the floor heating
+    await walk([[-950, 0, -960]], [-827, -55, -1130]); await sleep(0.8)        // the music system
+    await walk([[-700, 0, -820]], [-444, 0, -838]); await sleep(0.6)            // the dining pendant
+    await walk([[-420, 0, -640], P.kitchen], [-200, -45, -270]); await sleep(0.6) // the kitchen
+    await move(null, [-60, -10, -260], 1.6); await move(null, [-270, -30, -285], 1.8); await sleep(0.6)
+    await walk([[-450, 0, -560], [-680, 0, -560], [-680, 0, -440]], [-822, -40, -410]); await sleep(1.4) // the study
+    await cut('Tour: every device in view')
+    cmd('discover:1')
+  },
+  /** Spatial overview: rising above the open-plan home, every device's circle in its place at once. */
+  async w1_overview() {
+    cmd('spot:close'); cmd('panelClose'); cmd('end'); cmd('doorDone'); cmd('canned:0'); cmd('discover:0'); cmd('spotsAll:0')
+    await set(h => { h.lights = [{on: true, b: 0.5}, {on: true, b: 0.6}, {on: false, b: 0.6}, {on: true, b: 0.7}]; h.stove.on = false; h.oven.on = false; h.music.on = false; h.pc.on = true; h.ac.on = false })
+    await place([-1000, 0, -920], [-250, -40, -380]); await sleep(3)
+    cmd('spotsAll:1'); cmd('spotsRooms:'); await sleep(1)          // the home on its own: no circles yet
+    await rec('w1_overview'); await sleep(0.6); mark('Your home as it is')
+    await move([-820, 70, -960], [-250, -40, -380], 3.0); await sleep(0.3)
+    await move(null, [-1250, 0, -800], 2.6)
+    await move(null, [-250, -40, -380], 2.6); await sleep(0.3)
+    mark('Kitchen'); cmd('spotsRooms:kitchen'); await sleep(2.0)
+    await move(null, [-1150, -20, -820], 2.4); mark('Living room'); cmd('spotsRooms:kitchen,living'); await sleep(2.0)
+    await move(null, [-80, -100, 35], 2.2); mark('Hallway'); cmd('spotsRooms:kitchen,living,hallway'); await sleep(1.6)
+    await move(null, [-822, -40, -410], 2.2); mark('Study'); cmd('spotsRooms:kitchen,living,hallway,bedroom'); await sleep(1.8)
+    await move(null, [-500, -40, -560], 2.4); await sleep(1.6)     // the whole home, every device in its place
+    cmd('spotsAll:0'); await sleep(0.8)
+    await cut('Overview: the home, then its devices room by room')
+  },
+  /** Opening: on the couch in the dark, one turn across the open plan; circles cascade in as the view passes. */
+  async s1_open() {
+    cmd('spot:close'); cmd('panelClose'); cmd('cancel'); cmd('ovenCancel'); cmd('end'); cmd('doorDone'); cmd('fridge:door=0'); cmd('canned:0'); cmd('spotsAll:0'); cmd('discover:2')
+    await set(h => {
+      h.lights = [{on: true, b: 0.5}, {on: true, b: 0.6}, {on: false, b: 0.6}, {on: true, b: 0.7}]
+      h.color = 0; h.temp = 18; h.heat = false; h.oven.on = false; h.stove.on = false; h.music.on = false; h.pc.on = true; h.ac.on = false; h.fridge.set = 4
+    })
+    await place(P.seat, [-1180, -40, -1300]); await sleep(3)
+    cmd('discover:1'); cmd('spotsAll:1'); await sleep(0.4)
+    await rec('s1_open'); await sleep(1.0); mark('On the couch: stand up')
+    await move([-1150, 0, -880], [-827, -40, -1130], 1.8); mark('The music corner: record player and lamp'); await sleep(1.4)
+    await walk([[-1020, 0, -820]], [-520, -50, -830]); mark('Facing the dining table: pendant, heating, kitchen beyond'); await sleep(2.0)
+    await walk([[-700, 0, -740]], [-230, -40, -330]); mark('A little further, the kitchen: its controls pop up'); await sleep(2.0)
+    await move(null, [-822, -40, -410], 1.6); mark('The desk: its controls pop up'); await sleep(1.8)
+    await move(null, [-1250, -10, -800], 2.0); mark('Back to the living room: its controls'); await sleep(2.2)
+    await cut('Opening walk: each area unlocks as you face it')
+    cmd('spotsAll:0')
+  },
+  /** Kitchen, then straight on to the desk: one take. */
+  async s2_kitchen_desk() {
+    cmd('discover:1')
+    await rec('s2_kitchen_desk'); await sleep(0.3); mark('Stand up, walk to the kitchen')
+    await move([-1180, 0, -900], [-250, -40, -380], 1.2)
+    await walk([[-800, 0, -780], [-420, 0, -640], P.kitchen], [-150, -40, -290])
+    await move(null, [-58, 10, -243], 1.2); await move(null, P.stripCircle, 0.5)
+    mark('Pinch: kitchen lights on')
+    if (!(await hand('press:Spot_light1_2_Open', 0.8))) { cmd('spot:light:1'); await sleep(1) }
+    await hand('press:light1_Power', 1.6); await hand('press:light1_Close', 0.4)
+    await move(null, P.stoveCircle, 0.8)
+    mark('Pinch: stove on'); await hand('press:Spot_stove_Open', 0.7); await hand('press:stove_Power', 1.6); await hand('press:stove_Close', 0.4)
+    await move(null, [-181, -78, -285], 0.6)
+    mark('Pinch: oven on to preheat'); await hand('press:Spot_oven_Open', 0.7); await hand('press:oven_Power', 1.6); await hand('press:oven_Close', 0.4)
+    await move(null, P.stripCircle, 0.7)
+    mark('Lights off as you turn to go')
+    if (!(await hand('press:Spot_light1_2_Open', 0.6))) { cmd('spot:light:1'); await sleep(1) }
+    await hand('press:light1_Power', 1.2); await hand('press:light1_Close', 0.3)
+    mark('Straight on to the desk')
+    await walk([[-450, 0, -560], [-680, 0, -560], [-680, 0, -440]], P.monitor)
+    await move(P.deskSeat, P.monitor, 1.0); await sleep(0.6)
+    ask('Turn on my desk lamp'); mark('"Turn on my desk lamp"'); await sleep(5)
+    await move(null, [-813, -25, -440], 0.9); await sleep(1.5); await move(null, P.monitor, 0.9); await sleep(1)
+    await cut('Kitchen to desk: one take')
+  },
+  /** Back on the couch: snow and heating, then on to the music corner. One take. */
+  async s4_couch_music() {
+    cmd('canned:0'); cmd('discover:1'); cmd('doorDone'); cmd('spot:close')
+    await set(h => { h.lights = [{on: true, b: 0.5}, {on: false, b: 0.8}, {on: false, b: 0.6}, {on: true, b: 0.7}]; h.heat = false; h.temp = 18; h.stove.on = true; h.oven.on = true; h.music.on = false; h.pc.on = true })
+    await place(P.atDoor, P.door); await sleep(1.5)
+    await rec('s4_couch_music'); await sleep(0.3); mark('Parcel in hand, back to the couch')
+    await walk([[-1150, 0, -820], [-1180, 0, -900]], P.room)
+    await move(P.seat, P.room, 1.0); cmd('snowAt:' + P.window.join(',')); await sleep(0.5)
+    mark('"Snow tonight" pops in at the window, the climate circles beside it'); await move(null, P.window, 1.8); await sleep(2.2)
+    ask('Turn up the heating'); mark('"Turn up the heating"'); await sleep(2.5); cmd('heaterOn'); await sleep(1.2)
+    mark('On to the music corner'); await move([-1180, 0, -900], P.hifi, 1.0)
+    await walk([[-950, 0, -960], [-827, 0, -990]], P.hifi)
+    await move(P.hifiSeat, P.hifi, 0.8); await sleep(0.5)
+    mark('Pinch Play'); await hand('press:Spot_music_Open', 0.8); await hand('press:music_Power', 1.8); await hand('press:music_Close', 2.0)
+    await cut('Couch to music: one take')
+  },
+  /** From the fridge: the door left open, closed by hand, then the couch and everything off. One take. */
+  async s6_door_end() {
+    cmd('spot:close'); cmd('doorDone')
+    await place(P.kitchen, P.fridgeCircle); await sleep(1.5)
+    await rec('s6_door_end'); await sleep(0.3); mark('Turn into the dining area')
+    await walk([[-420, 0, -640], P.dining], [-1000, -40, -720])
+    cmd('doorLeftOpen'); mark('"Front door left open" pops in as the entrance comes into view'); await sleep(2.6)
+    await walk([[-800, 0, -760], P.atDoor], P.door); await sleep(0.4)
+    cmd('hand:pose:turn0'); mark('Push the door closed: the alert clears'); cmd('doorClosed'); await sleep(2.6)
+    await walk([[-1150, 0, -820], [-1180, 0, -900]], P.room)
+    await move(P.seat, P.room, 1.0); cmd('homeButton:1'); await sleep(0.6)
+    await move(null, [-850, -150, -720], 0.8); await sleep(0.4)
+    mark('Pinch the Home button'); await hand('press:HomeButton', 1.0)
+    await move(null, [-850, -70, -720], 1.0); await sleep(1.2)
+    ask('Turn everything off'); mark('"Turn everything off": room by room'); await sleep(7.5)
+    cmd('panelClose'); await move(null, P.room, 1.2); await sleep(3)
+    await cut('Door closed, then everything off')
+  },
   async p1_couch() {
     cmd('spot:close'); cmd('panelClose'); cmd('cancel'); cmd('ovenCancel'); cmd('fridge:door=0'); cmd('prop:day'); cmd('prop:free')
     cmd('canned:0'); cmd('discover:2') // live doorbell phone only: never the built-in clip
@@ -231,27 +342,31 @@ const beats = {
     await rec('p2_kitchen'); await sleep(0.3); mark('Stand up and walk to the kitchen to start dinner')
     await move([-1180, 0, -900], P.room, 1.2)
     await walk([[-800, 0, -780], [-420, 0, -640], P.kitchen], [-40, -40, -300])
-    mark('Entering the kitchen: each device reveals its circle as you look across'); await move(null, [-330, -40, -300], 2.6)
-    await move(null, [-58, 10, -243], 1.2); await move(null, P.stripCircle, 0.5)
+    mark('Into the kitchen, straight to the light'); await move(null, P.stripCircle, 0.9)
     mark('Pinch the light: Turn on, the kitchen lights up')
     if (!(await hand('press:Spot_light1_2_Open', 0.8))) { cmd('spot:light:1'); await sleep(1) }
     await hand('press:light1_Power', 2.0); await hand('press:light1_Close', 0.5)
-    await move(null, [-150, -60, -260], 0.9); await move(null, P.stoveCircle, 0.5)
-    mark('Reach to the stove: Turn on, the plates glow'); await hand('press:Spot_stove_Open', 0.8); await hand('press:stove_Power', 2.2); await hand('press:stove_Close', 0.5)
+    await move(null, [-150, -60, -270], 0.9); await move(null, [-181, -78, -285], 0.5)
+    mark('Reach to the oven: Turn on, it starts heating'); await hand('press:Spot_oven_Open', 0.8); await hand('press:oven_Power', 2.2); await hand('press:oven_Close', 0.5)
     await move(null, [-90, 10, -260], 0.8); await move(null, P.stripCircle, 0.5)
-    mark('On the way out: lights off, the stove still glowing')
+    mark('On the way out: lights off, the oven heating')
     if (!(await hand('press:Spot_light1_2_Open', 0.6))) { cmd('spot:light:1'); await sleep(1) }
     await hand('press:light1_Power', 1.6); await hand('press:light1_Close', 0.4)
     await move(null, [-190, -60, -270], 1.0); await sleep(1.2)
     await cut('Kitchen: lights and stove by hand')
   },
   async p3_desk() {
+    cmd('ovenCancel'); cmd('spot:close')
+    if (!this._fromKitchen) { await place(P.kitchen, [-190, -60, -270]); await sleep(1.5) }
+    const quiet = setInterval(() => cmd('ovenCancel'), 250) // no oven alert while at the desk
     await rec('p3_desk'); await sleep(0.3); mark('Walk to the desk and sit down to work')
     await walk([[-450, 0, -560], [-680, 0, -560], [-680, 0, -440]], P.monitor)
     await move(P.deskSeat, P.monitor, 1.0); await sleep(1)
-    ask('Turn on my desk lamp'); mark('"Turn on my desk lamp": the AI agent does it, and notes it at the lamp'); await sleep(5.5)
-    await move(null, [-813, -25, -440], 1.0); await sleep(2); await move(null, P.monitor, 1.0); await sleep(0.8)
-    await cut('Workspace: ask the home')
+    ask('Turn on my desk lamp'); mark('"Turn on my desk lamp": the AI agent does it, and notes it at the lamp'); await sleep(5.0)
+    await move(null, [-813, -25, -440], 1.0); await sleep(0.8)
+    ask('Make it cool white, I need to study'); mark('"Make it cool white, I need to study": the lamp turns cool'); await sleep(5.5)
+    await move(null, P.monitor, 1.0); await sleep(0.8)
+    await cut('Workspace: ask the home'); clearInterval(quiet)
   },
   async p4_door() {
     await rec('p4_door'); await sleep(1.0)
@@ -327,14 +442,14 @@ const beats = {
     await cut('Music corner')
   },
   async p7_oven() {
-    await set(h => { h.oven.on = true; h.music.on = true }); await place(P.hifiSeat, P.hifi); await sleep(1)
+    await set(h => { h.oven.on = true; h.stove.on = true; h.music.on = true }); await place(P.hifiSeat, P.hifi); await sleep(1)
     await rec('p7_oven'); await sleep(1.2)
     cmd('oven'); mark('A timer beeps in the kitchen over the music: an arrow points there'); await sleep(2.5)
     await move([-827, 0, -985], P.hifi, 1.0)
     await walk([[-700, 0, -800], [-420, 0, -640], P.kitchen], [-190, -40, -286])
     mark('Dinner is ready: pinch the alert, OK'); await hand('press:OvenCard_PillOpen', 0.8); await hand('press:OvenCancelButton', 0.8)
     await move(null, P.stoveCircle, 0.8)
-    mark('Reach to the stove: Turn off'); await hand('press:Spot_stove_Open', 0.8); await hand('press:stove_Power', 1.6); await hand('press:stove_Close', 0.5)
+    mark('The stove is on too: Turn it off'); await hand('press:Spot_stove_Open', 0.8); await hand('press:stove_Power', 1.6); await hand('press:stove_Close', 0.5)
     await move(null, [-330, 0, -250], 1.0); await move(null, P.fridgeCircle, 0.6)
     mark('Look at the fridge: the ring fills, its panel unlocks (the one gaze moment)'); await sleep(6.4)
     mark('4 degrees inside: pinch minus, set to 3'); await hand('press:fridge_Down', 1.0); await hand('press:fridge_Close', 0.5)
